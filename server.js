@@ -1,10 +1,14 @@
 const express = require('express');
+const cors = require('cors');
 
 const app = express();
 const PORT = 8000;
 
 // Middleware to parse JSON bodies
 app.use(express.json());
+
+// Enable CORS for all origins
+app.use(cors());
 
 // Mock users data
 const mockUsers = [
@@ -46,7 +50,7 @@ const mockUsers = [
 ];
 
 // POST route for /users
-app.post('/users', (req, res) => {
+app.get('/users', (req, res) => {
   res.json({
     success: true,
     count: mockUsers.length,
